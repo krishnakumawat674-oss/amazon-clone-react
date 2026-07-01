@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Button from "./Button";
 
 function ProductCard({ product, addToCart }) {
 
@@ -66,11 +67,7 @@ p-4
         >
           ⭐ {product.rating}
         </p>
-
-        <button onClick={() => {
-          addToCart(product)
-        }}
-          className="
+<Button className="
           mt-5
           w-full
           bg-yellow-400
@@ -78,11 +75,7 @@ p-4
           rounded-xl
           font-semibold
           hover:bg-yellow-500
-          transition
-          "
-        >
-          Add To Cart
-        </button>
+          transition" text="Add To Cart" onClick={() => addToCart(product)}/>
 
       </div>
     </div>

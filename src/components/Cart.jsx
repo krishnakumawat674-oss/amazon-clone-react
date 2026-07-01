@@ -1,9 +1,10 @@
 import React from 'react'
+import Button from './Button'
 
 function Cart({ cart, addToCart, decreaseCart, removeCart }) {
-const totalPrice = cart.reduce((sum, item)=>{
-  return sum + item.price * item.quantity
-},0)
+    const totalPrice = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity
+    }, 0)
     return (
         <div
             className="
@@ -16,17 +17,17 @@ const totalPrice = cart.reduce((sum, item)=>{
         "
         >
 
-        
-             <h1 className="
+
+            <h1 className="
             text-3xl
             font-bold
             mb-10
                         ">
                 🛒 Your Cart
             </h1>
-    
 
-   
+
+
 
             {
                 cart.length === 0 ? (
@@ -77,52 +78,22 @@ const totalPrice = cart.reduce((sum, item)=>{
                 m-4
                 ">
 
-
-                                    <button
-                                        onClick={() => decreaseCart(item)}
-                                        className="
-                bg-red-500
-                px-4
-                py-2
-                rounded-lg
-                "
-                                    >
-                                        -
-                                    </button>
+                                    <Button className="bg-red-500 px-4 py-2 rounded-lg" text="-" onClick={() => {
+                                        decreaseCart(item)
+                                    }} />
 
 
                                     <span className="text-xl">
                                         {item.quantity}
                                     </span>
 
+                                    <Button className="bg-green-500 px-4 py-2 rounded-lg" text="+" onClick={() => removeCart(item)} />
 
-                                    <button
-                                        onClick={() => addToCart(item)}
-                                        className="
-                bg-green-500
-                px-4
-                py-2
-                rounded-lg
-                "
-                                    >
-                                        +
-                                    </button>
-                                    <button
-                                        onClick={() => removeCart(item)}
-                                        className="
-bg-red-600
-px-5
-py-2
-rounded-xl
-"
-                                    >
-                                        Remove
-                                    </button>
-
+                                    <Button className="bg-red-500 px-4 py-2 rounded-lg" text="Remove" onClick={() => removeCart(item)} />
                                 </div>
 
                             </div>
-                            
+
 
                         )
 
@@ -130,22 +101,22 @@ rounded-xl
 
                 )
             }
-<div className="
+            <div className="
 bg-zinc-800
 p-5
 rounded-xl
 mt-5
 ">
 
-<h1 className="text-2xl">
-Total:
-</h1>
+                <h1 className="text-2xl">
+                    Total:
+                </h1>
 
-<h2 className="text-3xl text-green-400">
-₹ {totalPrice}
-</h2>
+                <h2 className="text-3xl text-green-400">
+                    ₹ {totalPrice}
+                </h2>
 
-</div>
+            </div>
 
         </div>
     )

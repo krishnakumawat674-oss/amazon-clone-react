@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Button from "./Button";
 
 function Navbar({
   search,
@@ -65,18 +66,9 @@ function Navbar({
           "
           />
 
+<Button text="Search" className="bg-yellow-500 text-black px-6 rounded-r-xl"/>
 
-          <button
-          className="
-          bg-yellow-500
-          text-black
-          px-6
-          rounded-r-xl
-          "
-          >
-            Search
-          </button>
-
+        
         </div>
 
 
@@ -142,13 +134,10 @@ function Navbar({
 
       {(categories || []).map((item)=>(
 
-        <button
-        key={item}
-        onClick={()=>setCategory(item)}
-        className={`
+        <Button onClick={() => setCategory(item)} text={item} className={`
         px-4
         py-2
-        rounded-xl
+        rounded-xlg
         capitalize
         whitespace-nowrap
         
@@ -160,12 +149,17 @@ function Navbar({
         "bg-zinc-800"
         }
 
-        `}
-        >
+        `}/>
 
-        {item}
+        // <button
+        // key={item}
+        // onClick={()=>setCategory(item)}
+        // className={}
+        // >
 
-        </button>
+        // {item}
+
+        // </button>
 
       ))}
 

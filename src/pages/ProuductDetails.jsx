@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
+import Button from "../components/Button";
 
 function ProductDetails({ products, addToCart }) {
   const { id } = useParams();
@@ -21,9 +22,9 @@ function ProductDetails({ products, addToCart }) {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-10">
-<div className="flex gap-6">
+      <div className="flex gap-6">
 
- </div>
+      </div>
       <div
         className="
         max-w-6xl
@@ -77,31 +78,11 @@ function ProductDetails({ products, addToCart }) {
             {product.description}
           </p>
 
-          <button
-            onClick={() => {
-              addToCart(product)
-            }}
-            className="
-            mt-8
-            bg-yellow-500
-            hover:bg-yellow-600
-            text-black
-            font-bold
-            px-8
-            py-4
-            rounded-xl
-            transition
-          "
-          >
-            Add To Cart
-          </button>
+          <Button className="mt-8 bg-yellow-500 text-black font-bold px-8 py-4 rounded-xl transition" text="Add To Cart" onClick={() => {
+            addToCart(item)
+          }} />
 
-            <button
-            onClick={() => {
-              navigate('/')
-            }}
-            className="
-            mt-8
+         <Button className=" mt-8
             ml-4
             bg-green-500
             hover:bg-green-600
@@ -110,18 +91,10 @@ function ProductDetails({ products, addToCart }) {
             px-8
             py-4
             rounded-xl
-            transition
-          "
-          >
-            Home
-          </button>
-
-  <button
-            onClick={() => {
-              navigate('/cart')
-            }}
-            className="
-            ml-4
+            transition" text="Home" onClick={() => {
+              navigate('/')
+            }}/>
+          <Button className="ml-4
             mt-8
             bg-cyan-500
             hover:bg-cyan-600
@@ -130,11 +103,9 @@ function ProductDetails({ products, addToCart }) {
             px-8
             py-4
             rounded-xl
-            transition
-          "
-          >
-            Cart
-          </button>
+            transition" text="Cart" onClick={() => {
+              navigate('/cart')
+            }} />
 
 
         </div>

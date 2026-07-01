@@ -6,7 +6,8 @@ import { Link } from 'react-router-dom'
 
 function CartItem({cart, search, setSearch, addToCart, decreaseCart, removeCart}) {
   return (
-    <div>
+    <div> 
+      <Navbar search={search} setSearch={setSearch} cart={cart}/>
            <Cart cart={cart} addToCart={addToCart} decreaseCart={decreaseCart} removeCart={removeCart}/>
     </div>
   )
